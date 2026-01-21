@@ -6,6 +6,8 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
     pygame.init()
+    new = pygame.time.Clock()
+    dt = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     while True:
         log_state()
@@ -13,7 +15,8 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 return
-            pass
+            new.tick(60)
+            dt = new.get_time() / 1000.0  # Delta time in seconds.
         screen.fill('black')
         pygame.display.flip()
         
