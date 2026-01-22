@@ -10,6 +10,9 @@ def main():
     new = pygame.time.Clock()
     dt = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
     gamer = Player(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
     while True:
         log_state()
@@ -17,14 +20,14 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 return
-            new.tick(60)
-            dt = new.get_time() / 1000.0  # Delta time in seconds.
-        gamer.update(dt)  
+        new.tick(60)
+        dt = new.get_time() / 1000.0  # Delta time in seconds.
+        updatable.update(dt)  
         screen.fill('black')
-        gamer.draw(screen) 
+        for shape in  drawable:
+            shape.draw(screen) 
         pygame.display.flip()
         
-
 
 if __name__ == "__main__":
     main()
