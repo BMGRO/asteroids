@@ -21,11 +21,15 @@ class Asteroid(CircleShape):
         if self.radius <= ASTEROID_MIN_RADIUS:  # Minimum size to split
             return
         log_event("asteroid_split")
-        v1 = self.velocity.rotate(random.uniform(20, 50))
-        v2 = self.velocity.rotate(random.uniform(-50, -20))
-        v1_radius = self.radius - ASTEROID_MIN_RADIUS
-        asteroid1 = Asteroid(self.position.x, self.position.y, v1_radius)
+
+        angle = random.uniform(20, 50)
+        v1 = self.velocity.rotate(angle)
+        v2 = self.velocity.rotate(-angle)
+
+        new_radius = self.radius - ASTEROID_MIN_RADIUS
+        asteroid1 = Asteroid(self.position.x, self.position.y, new_radius)
         asteroid1.velocity = v1 * 1.2
-        asteroid2 = Asteroid(self.position.x, self.position.y, v1_radius)
+
+        asteroid2 = Asteroid(self.position.x, self.position.y, new_radius)
         asteroid2.velocity = v2 * 1.2
 
