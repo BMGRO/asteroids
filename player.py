@@ -45,6 +45,8 @@ class Player(CircleShape):
         if keys[pygame.K_SPACE]:
             self.shoot()
             self.cooldown_timer = self.cooldown_timer - dt
+        
+        self.wrap_screen()
 
     def move(self, dt):
         unit_vector = pygame.Vector2(0, 1)
